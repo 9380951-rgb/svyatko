@@ -1,127 +1,84 @@
-# Midnight Together
+# Святко — застосунок для підготовки дому до Нового року
 
-A mobile web app for people who will greet the New Year alone. It shows midnight travelling around the world, time zone by time zone, and gives people a quiet place to be together while it happens: a live map, a shared chat in English, and private conversations that only open when both people agree.
+Цей файл переносить контекст проєкту в новий чат. Тут бриф, прийняті рішення, причини цих рішень і поточний стан прототипу.
 
-- **Live preview:** https://claude.ai/artifact/Jq5yhF9NLhcWnG83bSpb9V (artifact slug `9062202b-52b4-4231-9e10-495f56bc36dc`)
-- **Source:** `index.html`, one self-contained file (HTML, CSS and JS), next to this file
-- **Status:** first clickable version, built 5 Dec 2026. The map and time logic are real; the chat has not yet been tested with several people at once.
+## Як працювати з власницею проєкту
 
----
+- Спілкування українською.
+- Роль Claude: досвідчений продуктовий дизайнер.
+- Без команди нічого не будувати. Уточнювальні питання ставити по одному за раз.
+- Ризики й припущення маркувати так:
+  - 🔴 Критичне: якщо зробити неправильно, хтось постраждає.
+  - 🟣 Домислювання: вигадані дані, продукти чи числа.
+  - 🦚 Смаковщина: рішення за власницею.
+- Візуальні правки вона дає коротко і часто з референсом-картинкою. Робити саме те, що на референсі, і перевіряти результат на скриншоті перед публікацією.
 
-## 1. The brief
+## Бриф
 
-The owner's original brief, condensed:
+**Продукт:** мобільний застосунок, який допомагає домогосподині чи домогосподарю підготувати дім до Нового року.
 
-> An app that tracks where the New Year has already arrived. It's for everyone, but especially for people who are very lonely and have nobody to celebrate with. Through the app they should feel they are not alone: they're greeting the New Year with the whole world, and the celebration lasts roughly 26 hours, the biggest time difference on Earth.
->
-> Three screens: Profile, Map, Chat, so they can talk to other lonely people like them. One restriction: they talk to each other in English only.
+**Аудиторія:** жінки й чоловіки від 18 до 99+ років.
 
-### Who it's for
+**Мета:** підготувати дім до свята за 5 кроків:
+1. Скласти список продуктів до столу.
+2. Перевірити стан новорічних прикрас і декору.
+3. Замінити зламаний декор.
+4. Купити новий декор і продукти до столу.
+5. Прикрасити дім: поставити ялинку, прикрасити кімнати.
 
-- Ages 18–99, mostly 30+.
-- The core moment: a person sits at home, alone, at any hour, feeling low because midnight is coming and nobody is with them.
-- What they want: to feel someone is sharing the moment with them. **They choose** whether to watch quietly (see the world celebrate and read others talking) or to join in. Both are full participation; the app must never push them to post.
+**Географія:** весь світ, крім Росії. На старті тільки Україна.
 
----
+## Прийняті рішення і чому
 
-## 2. Decisions and why
-
-| Decision | Why |
+| Рішення | Чому |
 |---|---|
-| **Built as a Claude artifact** (one web page at a claude.ai link, opened in the phone's browser) | The owner asked for it. No App Store or Play review needed, which matters with a late-December launch. |
-| **Launch ~25 Dec, run until the last New Year** (1 Jan, about 13:00 Kyiv time, when American Samoa/Niue cross midnight) | Owner's call. It gives the community a week to form before 31 Dec. |
-| **Before 31 Dec the app is a community, not just a tracker** | Owner: people should talk, get to know each other, share their preparations and maybe arrange to celebrate together, so nobody ends up alone. A tracker with nothing happening for six days would get deleted before the holiday. |
-| **Online only, never meeting in person** | Owner's call. It also removes the biggest risk: lonely, vulnerable people meeting strangers on an emotional night. As a result, **only a time zone is shared, never a city or location.** |
-| **"Raise a glass" gesture** | Lets a silent watcher take part without writing anything. In the shared chat it posts "X raised a glass"; for private chats it's the wording of the request. |
-| **Midnight moment: between "quiet" and "together"** | Owner's call. At the user's own midnight: a 10…1 countdown, then "Happy New Year. You're not alone…" with how many people here crossed midnight with them. **No full-screen fireworks**: a loud celebration on screen can sharpen the contrast with a silent room. |
-| **Always-on world line** | Owner: every time someone opens the app it should say how many countries are already celebrating ("47 of 195 countries are already in 2027"). It counts countries, which is always true, rather than users online, which could read "3 online" and hurt. |
-| **Private chats by request, "like Instagram"** | Owner's call. "Raise a glass together" → the other person sees Accept / Not now. Nothing opens without consent. The sender sees "Not now" after a decline. A profile switch turns requests off. Block and Report are always available. |
-| **English: soft hint, not a block** | Owner: gently remind people to write in English. A hint appears under the text box only for longer messages detected as non-English; sending still works. Language detection misfires on short texts ("ok", names, emoji), and a lonely person scolded on their first message may never write again. |
-| **The whole interface is in English** | My assumption, not explicitly confirmed: the chat is English-only and the audience is global. |
-| **Typeface and palette, fixed** | Newsreader (display, warm, with italics) + Figtree (UI, very legible, body text 17px, nothing under 13px) for a 30+ audience. Palette: pine night `#0f2422`, frost `#eef2ee`, lantern coral `#ff8f6b` (accent), window glow `#ffd8b8` (lit countries), muted text `#a7bdb6`. One night palette in both light and dark themes. Large tap targets (44–60px). |
-| **The map is drawn in time, not geography** | 26 columns, one per hour from UTC−12 to UTC+14; latitude gives the vertical position, and dots are nudged inside their column by longitude so continents stay roughly recognisable. The midnight line is then exactly accurate and sweeps right to left. Each capital is a "window" that lights up once its New Year begins. |
-| **Real IANA time zones via `Intl`, not a UTC+N table** | In December the southern hemisphere is on daylight time (Sydney UTC+11, New Zealand UTC+13), and some zones are offset by :30 or :45 (India, Nepal, Chatham). A hard-coded table would light Sydney an hour late. |
+| **Назва «Святко»** (обрано з 5 варіантів: Святко, Хата.Свято, Ялі, Сяйво, Готово!) | Власниця хотіла сучасну назву. «Святко» тепла, коротка, звучить як ім'я помічника і добре лягає на іконку та пуш-повідомлення. |
+| **Покупки у трьох режимах:** «Список», «Бюджет» (ціни вписує сам користувач, застосунок рахує підсумок), «Магазини» (інтеграція) | Власниця хоче всі три. У прототипі режим «Магазини» чесно позначено як «в розробці»: нічого не замовляється й не оплачується. Магазини показано категоріями без брендів (супермаркет, доставка, магазин декору). 🔴 Фейкова кнопка «Замовити» змусила б людину думати, що продукти вже їдуть. 🟣 Вигадані ціни реальних мереж і вигадані партнерства неприпустимі. |
+| **Тільки Україна на старті, гривня** | Магазини, валюти й новорічні традиції різні в кожній країні. Інші країни пізніше. |
+| **Мова: поки тільки українська** | Спершу планувалися UA + EN, але власниця вирішила почати з однієї мови. Перемикач мови прибрано. Англійські рядки ще лежать у коді (масиви `[uk, en]`), тож EN можна повернути. |
+| **Безпека: розділ із правилами плюс короткі підказки прямо в чеклістах** | 🔴 Електрика (пошкоджений дріт, оплавлена вилка, гірлянда гріється), свічки, висота (драбина, літні люди), скляні іграшки, ялинка, діти й тварини. Головне правило: пошкоджену гірлянду **викинути, а не лагодити**. Якщо в перевірці декору на питання безпеки відповідь «ні», з'являється червоне попередження «Викинути» і кнопка «Додати заміну в покупки». |
+| **Доступність: звичайний інтерфейс плюс перемикач «Великий текст»** (у вкладці «Ще») | Аудиторія до 99+ років. Перемикач збільшує шрифт і кнопки (шрифт кореня 16 → 20 px, усе в rem). Мінімальна зона натискання 44 px. |
+| **Спільне користування родиною** | Приклад власниці: донька складає список продуктів, тато в магазині відмічає куплене зі свого телефона. У списку видно, хто додав і хто купив. У прототипі синхронізації між пристроями ще немає, код запрошення для прикладу. |
+| **Стиль: святковий і яскравий плюс український новорічний** | Вибір власниці. Квітку-петриківку прибрали: вона не читалася як новорічний декор, а в логотипі обрізалася. |
+| **Ялинка за референсом власниці** | Зелена ялинка, золота восьмикутна зірка, синьо-жовтий бант і стрічки, кульки з вишитою червоною зіркою, грона калини з листочком, маленькі золоті зірочки, кремовий вазон з червоним орнаментом і червоним бантом. Намальовано власним SVG: картинку з інтернету не вставляли, бо права на неї невідомі. Ялинка є і в логотипі (на білій заокругленій плашці), і великою на головному екрані. |
+| **Декор інтерфейсу** | На всіх вкладках, крім головної, у шапці висить ялинова гілка з двома кульками-вишиванками й калиною. Маленька калина на картках безпеки й родини. Скляна кулька у вкладці «Декор» теж з вишивкою. |
 
----
+## Дизайн-система
 
-## 3. What changed along the way
+- **Кольори:**
+  - червоний `#c8102e` (шапки, основні кнопки), темний червоний `#8a0a1f`;
+  - сонячно-жовтий `#ffc21a` (акцент, лічильник днів);
+  - синій `#1c3fb0` (картка бюджету);
+  - зелений `#2b8a3e` (готово, ціле);
+  - стрічки: синій `#1f63d1`, жовтий `#ffcf1f`, калина `#d3132c`, крем кульок і вазона `#fbf2e2`.
+- **Шрифти:** заголовки Unbounded 600/700, текст Manrope 400–800. Обидва з кирилицею.
+- **Форми:** картки з радіусом 20 px, кнопки 14 px, червона шапка із заокругленими нижніми кутами 28 px.
+- **Темна тема:** працює через `light-dark()`. Шапка лишається червоною.
+- **Іконки:** лінійні SVG. Емодзі в інтерфейсі не використовуємо.
 
-1. **From tracker to community.** The first idea was a map plus chat around midnight. After the "what happens between 25 and 31 Dec?" question it became a community that lives for a week before the holiday, with 31 Dec as the climax.
-2. **"26 hours" was made precise.** The span from the first time zone (UTC+14, Kiritimati, 31 Dec 12:00 Kyiv) to the last (UTC−12) is 26 h, but UTC−12 is uninhabited. The last inhabited midnight is UTC−11 (American Samoa, Niue), about 1 Jan 13:00 Kyiv. The map still shows all 26 columns.
-3. **The platform was settled.** The owner first said iOS + Android "built on SFAC". That turned out to mean **Claude artifact**, so the app is a web page for now, not a store app.
-4. **Moved from "chat for everyone" to "chat for invited testers"** after checking what artifacts can do (see Limitations). The architecture section explains the real public version.
-5. **The midnight moment was toned down** from the options I offered (quiet / together / loud) to quiet + a small countdown.
+## Структура прототипу
 
----
+Нижня навігація з 5 вкладок:
 
-## 4. Feedback from the other pair
+1. **Головна.** Логотип, аватарки родини, лічильник днів до Нового року, відсоток готовності, велика ялинка. Далі план із 5 кроків із прогресом (кожен веде у свою вкладку), картка «Перед тим як вмикати гірлянди» і картка родини з кнопкою «Запросити».
+2. **Покупки.** Перемикач «Продукти / Декор» і режими «Список / Бюджет / Магазини». Можна додати позицію з кількістю, відмітити й видалити. У «Бюджеті» показано «Разом орієнтовно» і «Ще купити на».
+3. **Декор.** Картки речей зі статусами «Ціле», «Замінити», «Викинути», «Не перевірено». Натискання відкриває перевірку з питаннями «так/ні» за типом речі: електрика, скло, ялинка, свічки, мішура. Питання безпеки позначені окремо.
+4. **Прикрасити.** Завдання по кімнатах: вітальня, кухня і стіл, передпокій, дитяча. Біля завдань жовті підказки: ялинка, електрика, скло, висота, вогонь.
+5. **Ще.** Перемикач «Великий текст», учасники родини, правила безпеки, екстрені номери: 101 (пожежна), 103 (швидка), 112.
 
-**Nothing recorded yet.** The other pair's feedback was not shared in the chat where this project was built. Add it here, with the date and who gave it, before acting on it.
+Прогрес кроків рахується з даних. Стан зберігається в `localStorage` під ключем `svyatko-v1`. Приклади даних (родина «Ви / Тато / Марко», 10 продуктів, ціни, код SVT-4821) підписані на екрані як приклад.
 
----
+## Технічне
 
-## 5. How it works
+- **Прототип:** один самодостатній HTML-файл, опублікований як артефакт «Святко». Посилання: https://claude.ai/artifact/LtfEZDCPopyrCVDob6wnbU (slug `a1142111-73fc-469d-8b90-e32f416027a3`). Остання версія: `1797073104-d094`.
+- **Доступ:** артефакт **відкритий для всіх за посиланням**. Кожне оновлення одразу бачать усі. Перед публікацією потрібен явний дозвіл власниці, а при публікації треба вказувати `shared_live: "public"`.
+- **SVG:** ялинку, гілку, кульки й калину генерував Python-скрипт (`gen/tree.py`). У новому чаті цього файла не буде: SVG уже вбудовано в HTML у константах `LOGO`, `ORN`, `BR`, `SPRIG` та `ILL.glass`. Щоб редагувати, прочитайте артефакт за посиланням.
+- **Перевірено:** усі екрани відкриті в браузері без помилок, на екрані немає `undefined` і англійського тексту. Раніше була помилка: назви кроків на головній бралися не з того місця. Її виправлено.
 
-### Files and deployment
-- Everything is in `index.html`: styles per section, markup, one script at the end of `<body>`.
-- Publish the file to the artifact above. Its declared capabilities are `db` (shared store) and `user` (viewer id). Libraries: none. Fonts: Google Fonts (Newsreader, Figtree).
-- Routes are hash-based: `#map`, `#chat`, `#profile`.
+## Відкриті питання
 
-### Time model
-- `Y` = the target year (next year if the current UTC month is July or later).
-- `NY = Date.UTC(Y,0,1)`. For each place, `o` = its UTC offset in minutes **at NY** (computed with `Intl.DateTimeFormat`, so DST is handled), and its midnight is `t = NY − o·60000`.
-- `places` = 196 countries (each counted at its capital's time zone; Kiribati uses Kiritimati so it is the first) plus 22 extra cities that keep their own midnight (Pago Pago, Niue, Honolulu, LA, Chicago, Perth, Kamchatka, Chatham Islands, …). Extra cities don't count towards "N of 195 countries".
-- `groups` = places that share a midnight instant, in order. They drive "Next: …", "Midnight's journey" and the system messages in chat ("Welcome to 2027, Japan & South Korea").
-- `Europe/Kyiv` falls back to `Europe/Kiev` on older browsers.
-- The user's zone defaults to the device zone; it can be changed in Profile and is stored in `localStorage` (`mt-zone`) and in their profile.
-
-### Midnight moment
-- It shows automatically when the user's midnight is ≤10 s away, or if they open the app within 2 h after it. It shows once per year per device (`localStorage` `mt-moment-<Y>`).
-- "Preview my midnight" in Profile plays it on demand.
-
-### Shared data (artifact `db`)
-Each person writes only their own document; everyone who can open the page reads everything. The artifact owner can overwrite or delete any document (moderation).
-
-```
-rules:
-  profiles        read: view  write: owner     profiles/{self}  write: interact
-  posts           read: view  write: owner     posts/{self}     write: interact
-  dm              read: view  write: owner     dm/{self}        write: interact
-```
-
-| Path | Shape | Notes |
-|---|---|---|
-| `profiles/<uid>` | `{ n: name, b: bio, z: IANA zone, o: open to requests (bool), t: saved at }` | Name ≤24 chars, bio ≤70. |
-| `posts/<uid>` | `{ m: [ {t, x: text} \| {t, k: "g"} ] }` | That person's last 40 shared-chat items. `k:"g"` = raised a glass. |
-| `dm/<uid>` | `{ req: {uid: ts}, ans: {uid: "y"\|"n"}, block: {uid: 1}, rep: {uid: ts}, th: {uid: [ {t, x} ]} }` | Outgoing requests, answers to incoming ones, blocks, reports, and this person's side of each private thread (last 100 per thread). |
-
-- Shared feed = all `posts/*` merged and sorted, plus locally generated midnight events from the last 40 h; the last 160 items are shown.
-- A private conversation is open if A requested and B answered `"y"`, or the other way round. A thread = A's `th[B]` + B's `th[A]`.
-- Blocking or reporting hides the person both ways (client-side). A report also blocks.
-- Client-side limits: one message per 2.5 s, 400 characters max, one glass per minute.
-- Writes are queued per document (one at a time), only on user actions.
-
----
-
-## 6. Known limitations of this version
-
-1. **Strangers can't join.** Artifact `db` lets only the owner, invited Editors and Contributors in the owner's organization write. Other signed-in visitors can only read; signed-out visitors can't even read. **For a real public launch, the chat needs its own backend** (e.g. Firebase or Supabase, with auth) and, for iOS/Android, store apps or a PWA.
-2. **Private chats are not private at the data level.** Every `dm/<uid>` doc is readable by anyone who can open the page (via dev tools). The app tells users this ("Preview build: private chats are not encrypted yet"). Fixing it needs a backend with per-conversation access rules.
-3. **No moderation tooling.** Reports land in the reporter's own `dm/<uid>.rep`, and nobody is notified. The owner would have to read the db by hand. There is no word filter.
-4. **No presence.** There is no "N people online"; the app counts profiles and countries instead.
-5. **English detection is a heuristic**: non-Latin-script ratio plus a short stop-word list for Spanish, German, French, Portuguese, Italian and Polish. It ignores messages under 10 letters.
-6. **Country = capital's time zone.** The US counts at New York, Russia at Moscow, Australia at Sydney, and so on. Big countries span many zones; only some extra cities show that.
-7. **Checked on a single screen only.** I looked at the three screens and the midnight countdown on one desktop-width view. The chat was checked only in its "unavailable" state, and Google Fonts didn't load in that check. Test on real phones with 3+ invited accounts.
-
----
-
-## 7. Open questions
-
-1. **Who moderates for 26 hours straight, and how?** This is the biggest open question. The owner can't stay awake through the whole night. Options: automatic filters, reports that hide a message after N reports, volunteer moderators per time zone. Undecided.
-2. **Real launch platform and timeline.** Is the 25 Dec launch the artifact (invited people only) or a public app with a backend? The second barely fits the time left.
-3. **English: hint or block?** The owner said "only English" and also "gently remind". It's built as a non-blocking hint. Confirm.
-4. **Interface language.** English is assumed. Confirm, or decide which languages to support.
-5. **18+ check.** The audience is 18–99, but there is no age gate yet.
-6. **After the last midnight.** Does the app close on 1 Jan, stay as a read-only memory, or keep the community going?
-7. **Reminders.** A notification shortly before the user's own midnight would help, but artifacts can't send push notifications.
-8. **Feedback from the other pair** is missing (see section 4).
+- **Алергени й дієти** членів родини в списку продуктів поки не враховуються. Рішення за власницею.
+- **Справжня синхронізація родини** між телефонами (зараз кожен бачить свою копію).
+- **Справжня інтеграція з магазинами:** які мережі, як отримувати ціни. Поки в розробці.
+- **Можливий наступний крок:** екран першого запуску з питанням «Чи є вдома малі діти або тварини?», щоб підлаштовувати підказки про скло, дощик і свічки. Пропозиція Claude, власниця ще не відповіла.
+- **Англійська мова й інші країни** пізніше.
