@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#170a0e">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#c8102e">
 <title>Святко</title>
 <meta name="claude:search" content="Святко — мобільний застосунок-помічник, щоб підготувати дім до Нового року. Людина складає список продуктів до столу, перевіряє стан прикрас і гірлянд із підказками з безпеки, веде покупки списком або з бюджетом і відмічає прикрашання кімнат разом із родиною. Яскравий святковий дизайн з ялинкою з іграшками, червоний і жовтий. Інтерфейс українською. Схоже на чекліст, планувальник свята, список покупок.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:light-dark(#ffffff,#170a0e);--card:light-dark(#fff3ee,#26131a);--line:light-dark(#f0d9cf,#3d2229);--ink:light-dark(#24080f,#fff1ea);--mute:light-dark(#7d5a60,#caa9ad);--red:#c8102e;--redd:#8a0a1f;--sun:#ffc21a;--blue:light-dark(#1c3fb0,#9db2ff);--leaf:#2b8a3e;--warn:light-dark(#fdeaea,#3b1118);--tip:light-dark(#fff4cc,#33290b);--tipk:light-dark(#5e4200,#ffd76e)}
+:root{color-scheme:light;--bg:light-dark(#fdf6ec,#170a0e);--card:light-dark(#ffffff,#26131a);--line:light-dark(#efdccb,#3d2229);--ink:light-dark(#24080f,#fff1ea);--mute:light-dark(#7d5a60,#caa9ad);--red:#c8102e;--redd:#8a0a1f;--sun:#ffc21a;--blue:light-dark(#1c3fb0,#9db2ff);--leaf:#2b8a3e;--warn:light-dark(#fdeaea,#3b1118);--tip:light-dark(#fff4cc,#33290b);--tipk:light-dark(#5e4200,#ffd76e)}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}html{font-size:16px}html.big{font-size:20px}
@@ -22,7 +22,7 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--s
 </head>
 <body>
 <style>
-#app{max-width:480px;margin:0 auto;min-height:100%;background:var(--bg);display:flex;flex-direction:column;position:relative}
+#app{max-width:480px;margin:0 auto;min-height:100%;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23dcc0a3' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M34 36L34 25M34 29.4L31.7 26.7M34 29.4L36.3 26.7M34 36L43.5 30.5M39.7 32.7L40.9 29.4M39.7 32.7L43.2 33.3M34 36L43.5 41.5M39.7 39.3L43.2 38.7M39.7 39.3L40.9 42.6M34 36L34 47M34 42.6L36.3 45.3M34 42.6L31.7 45.3M34 36L24.5 41.5M28.3 39.3L27.1 42.6M28.3 39.3L24.8 38.7M34 36L24.5 30.5M28.3 32.7L24.8 33.3M28.3 32.7L27.1 29.4'/%3E%3Cpath d='M104 108L104 101M104 103.8L102.6 102.1M104 103.8L105.4 102.1M104 108L110.1 104.5M107.6 105.9L108.4 103.8M107.6 105.9L109.8 106.3M104 108L110.1 111.5M107.6 110.1L109.8 109.7M107.6 110.1L108.4 112.2M104 108L104 115M104 112.2L105.4 113.9M104 112.2L102.6 113.9M104 108L97.9 111.5M100.4 110.1L99.6 112.2M100.4 110.1L98.2 109.7M104 108L97.9 104.5M100.4 105.9L98.2 106.3M100.4 105.9L99.6 103.8'/%3E%3Cpath d='M106 28Q106 34 112 34Q106 34 106 40Q106 34 100 34Q106 34 106 28Z'/%3E%3Cpath d='M30 100Q30 104 34 104Q30 104 30 108Q30 104 26 104Q30 104 30 100Z'/%3E%3Ccircle cx='68' cy='76' r='5.5'/%3E%3Cpath d='M66 69.5h4M68 69.5v-3'/%3E%3Cg fill='%23dcc0a3' stroke='none'%3E%3Ccircle cx='72' cy='16' r='1.3'/%3E%3Ccircle cx='12' cy='70' r='1.3'/%3E%3Ccircle cx='128' cy='72' r='1.3'/%3E%3Ccircle cx='70' cy='128' r='1.3'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 140px repeat;display:flex;flex-direction:column;position:relative}
 main{flex:1;padding-bottom:1.5rem}
 .hero{background:var(--red);color:#fff;padding:1rem 1rem 1.4rem;min-height:0;position:relative;overflow:hidden;border-radius:0 0 28px 28px}
 .hero .orn{position:absolute;right:10px;top:54px;height:calc(100% - 60px);width:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(60,0,10,.35))}.hero .orn.br{right:0;top:0;height:6.6rem;filter:drop-shadow(0 3px 4px rgba(60,0,10,.3))}
